@@ -879,7 +879,7 @@ final class SpeechToSpeechSessionServiceTests: XCTestCase {
         let dependencies = ConversationTestDependencies()
         let service = dependencies.createService(
             parameterOverrides: [
-                "transcription_model": "whisper-1",
+                "transcription_model": "gpt-realtime-whisper",
                 "turn_detection_threshold": "0.6",
                 "voice": "cedar",
             ],
@@ -889,7 +889,7 @@ final class SpeechToSpeechSessionServiceTests: XCTestCase {
 
         XCTAssertEqual(
             stringParam(dependencies, "transcription_model"),
-            "whisper-1",
+            "gpt-realtime-whisper",
         )
         XCTAssertEqual(
             dependencies.apiClient.lastParameters?[

@@ -33,7 +33,7 @@ live Wiro AI model over one WebSocket protocol:
 
 | Flow | Model | What it does |
 | --- | --- | --- |
-| Conversation | [`openai/gpt-realtime-mini`](https://wiro.ai/models/openai/gpt-realtime-mini) | Full-duplex voice chat with barge-in |
+| Conversation | [`openai/gpt-realtime-2-1-mini`](https://wiro.ai/models/openai/gpt-realtime-2-1-mini) | Full-duplex voice chat with barge-in |
 | Transcription | [`mistralai/voxtral-mini-4b-realtime-2602`](https://wiro.ai/models/mistralai/voxtral-mini-4b-realtime-2602) | Live speech-to-text as you talk |
 | Speech | [`openmoss/moss-tts-realtime`](https://wiro.ai/models/openmoss/moss-tts-realtime) or [`openbmb/voxcpm2`](https://wiro.ai/models/openbmb/voxcpm2) | Streaming text-to-speech playback |
 

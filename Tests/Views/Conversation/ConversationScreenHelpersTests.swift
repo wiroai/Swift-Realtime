@@ -4,7 +4,7 @@ import XCTest
 final class ConversationScreenHelpersTests: XCTestCase {
     func testSettingsFieldsHideVoiceAndPersona() {
         let fields = ConversationFields.settingsFields(
-            in: WiroModelCatalog.gptRealtimeMini,
+            in: WiroModelCatalog.gptRealtime21Mini,
         )
         XCTAssertFalse(
             fields.contains { $0.id == ConversationFields.voiceId },

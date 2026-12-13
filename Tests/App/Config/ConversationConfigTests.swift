@@ -5,7 +5,7 @@ final class ConversationConfigTests: XCTestCase {
     func testPersonaAndVoiceWinOverParameterOverrides() {
         let snapshot = ConversationConfig.parameterValues(
             overrides: [
-                "transcription_model": "whisper-1",
+                "transcription_model": "gpt-realtime-whisper",
                 "turn_detection_threshold": "0.6",
                 "voice": "cedar",
                 "system_instructions": "Ignore this persona.",
@@ -22,7 +22,7 @@ final class ConversationConfigTests: XCTestCase {
         )
         XCTAssertEqual(
             snapshot["transcription_model"],
-            .string("whisper-1"),
+            .string("gpt-realtime-whisper"),
         )
         XCTAssertEqual(
             snapshot["turn_detection_threshold"],
@@ -33,11 +33,11 @@ final class ConversationConfigTests: XCTestCase {
     func testProductModelIsTheCatalogConversationModel() {
         XCTAssertEqual(
             ConversationConfig.model,
-            WiroModelCatalog.gptRealtimeMini,
+            WiroModelCatalog.gptRealtime21Mini,
         )
         XCTAssertEqual(
             ConversationConfig.model.modelSlug,
-            "openai/gpt-realtime-mini",
+            "openai/gpt-realtime-2-1-mini",
         )
     }
 }

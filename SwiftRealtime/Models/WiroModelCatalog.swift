@@ -1,4 +1,5 @@
-/// Model parameter table from Wiro MCP `get_model_schema` on 2026-08-21.
+/// Model parameter table from Wiro MCP `get_model_schema`: the
+/// conversation model on 2026-12-13, the others on 2026-08-21.
 ///
 /// `openbmb/voxcpm2` defaults for `cfgValue` and `inferenceSteps` come
 /// from the live model page; MCP schema listed the fields without
@@ -9,10 +10,10 @@ enum WiroModelCatalog {
     static let voiceFieldId = "voice"
     static let instructionsFieldId = "system_instructions"
 
-    static let gptRealtimeMini = ModelDefinition(
+    static let gptRealtime21Mini = ModelDefinition(
         owner: "openai",
-        slug: "gpt-realtime-mini",
-        displayName: "GPT Realtime Mini",
+        slug: "gpt-realtime-2-1-mini",
+        displayName: "GPT Realtime 2.1 Mini",
         direction: .speechToSpeech,
         fields: [
             ModelFieldDefinition(
@@ -49,17 +50,27 @@ enum WiroModelCatalog {
                 includeInFirstPass: true,
             ),
             ModelFieldDefinition(
+                id: "reasoning",
+                label: "Reasoning effort",
+                kind: .select,
+                isRequired: false,
+                includeInFirstPass: true,
+                options: options("none", "low", "medium", "high"),
+                defaultValue: "low",
+            ),
+            // Only the transcribers the model offers with no shutdown
+            // date.
+            ModelFieldDefinition(
                 id: "transcription_model",
                 label: "Transcription model",
                 kind: .select,
                 isRequired: false,
                 includeInFirstPass: true,
                 options: options(
-                    "gpt-4o-mini-transcribe",
-                    "gpt-4o-transcribe",
-                    "whisper-1",
+                    "gpt-live-transcribe",
+                    "gpt-realtime-whisper",
                 ),
-                defaultValue: "gpt-4o-mini-transcribe",
+                defaultValue: "gpt-live-transcribe",
             ),
             ModelFieldDefinition(
                 id: "input_audio_format",
@@ -268,7 +279,7 @@ enum WiroModelCatalog {
     )
 
     static let all: [ModelDefinition] = [
-        gptRealtimeMini,
+        gptRealtime21Mini,
         voxtralMiniRealtime,
         mossTtsRealtime,
         voxcpm2,

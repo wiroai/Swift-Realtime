@@ -24,7 +24,7 @@ final class FakeConversationSessionController:
     var changeVoiceCalls: [String] = []
     var setParameterCalls: [(id: String, value: String)] = []
 
-    let model = WiroModelCatalog.gptRealtimeMini
+    let model = WiroModelCatalog.gptRealtime21Mini
     var parameters = ConversationConfig.parameterValues()
     let sessionGuard = RealtimeSessionGuard()
 

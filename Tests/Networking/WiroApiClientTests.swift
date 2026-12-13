@@ -18,14 +18,14 @@ final class WiroApiClientTests: XCTestCase {
         let cancellation = WiroRequestCancellation()
 
         let result = try await client.runModel(
-            model: WiroModelCatalog.gptRealtimeMini,
+            model: WiroModelCatalog.gptRealtime21Mini,
             parameters: ["voice": "alloy"],
             cancellation: cancellation,
         )
 
         XCTAssertEqual(result.taskId, "2221")
         XCTAssertEqual(result.taskToken, "task-token")
-        XCTAssertEqual(httpClient.path, "/Run/openai/gpt-realtime-mini")
+        XCTAssertEqual(httpClient.path, "/Run/openai/gpt-realtime-2-1-mini")
         XCTAssertEqual(httpClient.body?["voice"] as? String, "alloy")
         XCTAssertTrue(httpClient.cancellation === cancellation)
         XCTAssertEqual(
@@ -50,7 +50,7 @@ final class WiroApiClientTests: XCTestCase {
 
         await XCTAssertThrowsErrorAsync({
             try await client.runModel(
-                model: WiroModelCatalog.gptRealtimeMini,
+                model: WiroModelCatalog.gptRealtime21Mini,
                 parameters: [:],
             )
         }) { error in
@@ -88,7 +88,7 @@ final class WiroApiClientTests: XCTestCase {
 
         do {
             _ = try await client.runModel(
-                model: WiroModelCatalog.gptRealtimeMini,
+                model: WiroModelCatalog.gptRealtime21Mini,
                 parameters: [:],
             )
             XCTFail("Expected WiroFailure.apiRejected.")
@@ -118,7 +118,7 @@ final class WiroApiClientTests: XCTestCase {
 
         await XCTAssertThrowsErrorAsync({
             try await client.runModel(
-                model: WiroModelCatalog.gptRealtimeMini,
+                model: WiroModelCatalog.gptRealtime21Mini,
                 parameters: [:],
             )
         }) { error in
