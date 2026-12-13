@@ -28,7 +28,7 @@ final class URLSessionWiroHttpClientTests: XCTestCase {
                 credentials: WiroCredentials(apiKey: "api-key"),
             ),
         ).runModel(
-            model: WiroModelCatalog.gptRealtimeMini,
+            model: WiroModelCatalog.gptRealtime21Mini,
             parameters: ["voice": "alloy"],
         )
 
@@ -37,7 +37,7 @@ final class URLSessionWiroHttpClientTests: XCTestCase {
         XCTAssertEqual(captured.request?.httpMethod, "POST")
         XCTAssertEqual(
             captured.request?.url?.absoluteString,
-            "https://api.wiro.ai/v1/Run/openai/gpt-realtime-mini",
+            "https://api.wiro.ai/v1/Run/openai/gpt-realtime-2-1-mini",
         )
         XCTAssertEqual(
             captured.request?.value(forHTTPHeaderField: "x-api-key"),
@@ -76,7 +76,7 @@ final class URLSessionWiroHttpClientTests: XCTestCase {
                 nonceGenerator: { "1700000000" },
             ),
         ).runModel(
-            model: WiroModelCatalog.gptRealtimeMini,
+            model: WiroModelCatalog.gptRealtime21Mini,
             parameters: [:],
         )
 

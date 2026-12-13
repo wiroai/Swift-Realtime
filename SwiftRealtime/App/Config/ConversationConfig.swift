@@ -34,16 +34,16 @@ enum ConversationConfig {
     static let voice = "marin"
 
     /// Which Wiro model runs the conversation.
-    static let model = WiroModelCatalog.gptRealtimeMini
+    static let model = WiroModelCatalog.gptRealtime21Mini
 
     /// The engineering parameters, for the developer who needs them.
     ///
-    /// Everything the model accepts beyond the persona and the voice —
-    /// the transcription model, audio formats and rates, turn detection
-    /// — is listed with its options in the catalog. A key named here
-    /// replaces that catalog default when the task is created; anything
-    /// left out keeps it. Keys are the catalog's field ids, values are
-    /// their string form.
+    /// Everything the model accepts beyond the persona and the voice
+    /// (the reasoning effort, the transcription model, audio formats and
+    /// rates, turn detection) is listed with its options in the catalog.
+    /// A key named here replaces that catalog default when the task is
+    /// created; anything left out keeps it. Keys are the catalog's field
+    /// ids, values are their string form.
     ///
     /// `persona` and `voice` have their own fields above and win over
     /// entries here, so this map cannot silently contradict them.
@@ -100,9 +100,9 @@ enum ConversationConfig {
     ///
     /// Zero, so leaving the screen ends the conversation. Wiro charges
     /// a realtime task turn by turn while it runs, and what a turn
-    /// costs depends on the model: `openai/gpt-realtime-mini` is priced
-    /// by the tokens of each reply, while a time-priced model charges
-    /// for the session time since its previous charge. A held task
+    /// costs depends on the model: `openai/gpt-realtime-2-1-mini` is
+    /// priced by the tokens of each reply, while a time-priced model
+    /// charges for the session time since its previous charge. A held task
     /// keeps the model session open for someone who is not there, and
     /// on a time-priced model that time is charged. The server also
     /// closes a session after 30 seconds without speech, so a long hold

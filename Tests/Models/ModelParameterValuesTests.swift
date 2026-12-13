@@ -14,7 +14,7 @@ final class ModelParameterValuesTests: XCTestCase {
 
     func testUsesNoiseResistantConversationDefaults() {
         let parameters = ModelParameterValues(
-            fields: WiroModelCatalog.gptRealtimeMini.firstPassFields,
+            fields: WiroModelCatalog.gptRealtime21Mini.firstPassFields,
         )
         let snapshot = parameters.requestSnapshot()
 
@@ -30,7 +30,7 @@ final class ModelParameterValuesTests: XCTestCase {
 
     func testOverridesReplaceCatalogDefaultsAndIgnoreUnknownIDs() {
         let parameters = ModelParameterValues(
-            fields: WiroModelCatalog.gptRealtimeMini.firstPassFields,
+            fields: WiroModelCatalog.gptRealtime21Mini.firstPassFields,
             overrides: [
                 "voice": "cedar",
                 "system_instructions": "You answer support questions.",

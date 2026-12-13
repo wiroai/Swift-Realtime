@@ -2,16 +2,17 @@ import XCTest
 @testable import SwiftRealtime
 
 final class WiroModelCatalogTests: XCTestCase {
-    func testCatalogFieldIDsMatchThe20260821MCPSchemas() {
+    func testCatalogFieldIDsMatchTheMCPSchemas() {
         XCTAssertEqual(
-            WiroModelCatalog.gptRealtimeMini.modelSlug,
-            "openai/gpt-realtime-mini",
+            WiroModelCatalog.gptRealtime21Mini.modelSlug,
+            "openai/gpt-realtime-2-1-mini",
         )
         XCTAssertEqual(
-            WiroModelCatalog.gptRealtimeMini.firstPassFields.map(\.id),
+            WiroModelCatalog.gptRealtime21Mini.firstPassFields.map(\.id),
             [
                 "voice",
                 "system_instructions",
+                "reasoning",
                 "transcription_model",
                 "input_audio_format",
                 "output_audio_format",
@@ -41,6 +42,17 @@ final class WiroModelCatalogTests: XCTestCase {
                 .first { $0.id == "cfgValue" }?
                 .defaultValue,
             "2.0",
+        )
+    }
+
+    func testTranscriptionDefaultsToTheModelsOwnDefault() {
+        let field = WiroModelCatalog.gptRealtime21Mini.fields
+            .first { $0.id == "transcription_model" }
+        XCTAssertEqual(field?.defaultValue, "gpt-live-transcribe")
+        // Only the transcribers the model offers with no shutdown date.
+        XCTAssertEqual(
+            field?.options.map(\.value),
+            ["gpt-live-transcribe", "gpt-realtime-whisper"],
         )
     }
 }

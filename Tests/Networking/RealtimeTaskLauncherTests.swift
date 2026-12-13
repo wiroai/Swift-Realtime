@@ -15,7 +15,7 @@ final class RealtimeTaskLauncherTests: XCTestCase {
         wanted: Bool = true,
     ) async throws -> WiroRunResult? {
         try await launcher.launch(
-            model: WiroModelCatalog.gptRealtimeMini,
+            model: WiroModelCatalog.gptRealtime21Mini,
             parameters: ["sampleRate": 24000],
             isStillWanted: { wanted },
         )
@@ -32,7 +32,7 @@ final class RealtimeTaskLauncherTests: XCTestCase {
         )
         XCTAssertEqual(
             apiClient.lastModel?.modelSlug,
-            WiroModelCatalog.gptRealtimeMini.modelSlug,
+            WiroModelCatalog.gptRealtime21Mini.modelSlug,
         )
     }
 
@@ -82,7 +82,7 @@ final class RealtimeTaskLauncherTests: XCTestCase {
         let launcher = launcher!
         let pending = Task {
             try await launcher.launch(
-                model: WiroModelCatalog.gptRealtimeMini,
+                model: WiroModelCatalog.gptRealtime21Mini,
                 parameters: ["sampleRate": 24000],
                 isStillWanted: { true },
             )

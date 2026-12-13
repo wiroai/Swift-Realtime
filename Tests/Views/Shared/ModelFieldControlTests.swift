@@ -94,9 +94,10 @@ final class ModelFieldControlTests: XCTestCase {
 
     func testConversationSettingsMapToPickerAndNumericFields() {
         let fields = ConversationFields.settingsFields(
-            in: WiroModelCatalog.gptRealtimeMini,
+            in: WiroModelCatalog.gptRealtime21Mini,
         )
         XCTAssertEqual(fields.map(\.id), [
+            "reasoning",
             "transcription_model",
             "input_audio_format",
             "output_audio_format",
@@ -108,6 +109,7 @@ final class ModelFieldControlTests: XCTestCase {
         XCTAssertEqual(
             fields.map(\.control),
             [
+                .picker,
                 .picker,
                 .picker,
                 .picker,
